@@ -5,10 +5,12 @@ class AddTaskScreen extends StatefulWidget{
 
   @override
   State<AddTaskScreen> createState(){
-    return _AddTaskScreen();
+    return _AddTaskScreenState();
   }
 }
-class _AddTaskScreen extends State<AddTaskScreen>{
+class _AddTaskScreenState extends State<AddTaskScreen>{
+  TextEditingController titleController = TextEditingController();
+  TextEditingController descriptionController = TextEditingController();
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -17,8 +19,53 @@ class _AddTaskScreen extends State<AddTaskScreen>{
         backgroundColor: Colors.orange.shade100,
         centerTitle: true,
       ),
-      body: const Center(
-        child: Text("Add your task here"),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Task Title",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: titleController,
+              decoration: InputDecoration(
+                hintText: "Enter task title",
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              "Description",
+              style: TextStyle(
+                fontSize: 16,
+              fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: descriptionController,
+              maxLines: 4,
+              decoration: InputDecoration(
+                hintText: "Enter task description",
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
