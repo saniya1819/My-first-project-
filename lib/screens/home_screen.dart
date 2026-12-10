@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import "calendar_screen.dart";
+import 'add_task_screen.dart';
 
 class HomeScreen extends StatelessWidget{
   const HomeScreen({super.key});
@@ -193,7 +194,13 @@ class HomeScreen extends StatelessWidget{
             ),
 
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context, MaterialPageRoute(
+                  builder: (context) => const AddTaskScreen(),
+                ),
+                );
+              },
               icon: const Icon(Icons.add_circle),
               color: Colors.brown,
               iconSize: 35,
@@ -214,8 +221,6 @@ class HomeScreen extends StatelessWidget{
       ),
     );
   }
-
-  // Category card
   Widget categoryCard(String title, String count) {
     return Container(
       width: 155,
