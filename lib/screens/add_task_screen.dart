@@ -9,12 +9,17 @@ class AddTaskScreen extends StatefulWidget{
   }
 }
 class _AddTaskScreenState extends State<AddTaskScreen>{
+
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
+
   DateTime? selectedDate;
+
   String? selectedHour;
   String? selectedMinute;
   String? selectedPeriod;
+
+  String? selectedPriority;
   Future<void> selectDate() async{
     DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -155,7 +160,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                       ),
                     ),
                     items:List.generate(60, (index){
-                      String minute = (index+1).toString().padLeft(2,"0");
+                      String minute = index.toString().padLeft(2,"0");
                       return DropdownMenuItem(
                         value: minute,
                         child: Text(minute),
@@ -172,7 +177,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     isExpanded: true,
-                    value: selectedMinute,
+                    value: selectedPeriod,
                     decoration: InputDecoration(
                       hintText: "AM/PM",
                       filled: true,
@@ -196,7 +201,47 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                 ),
 
               ]
-            )
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              "Priority",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<String>(
+              isExpanded: true,
+              value: selectedPriority,
+              hint: const Text("Select Priority"),
+              decoration: InputDecoration(
+                filled: false,
+                fillColor: Colors.pink,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              items: const[
+                DropdownMenuItem(
+                  value: "High",
+                  child: Text("High"),
+                ),
+                DropdownMenuItem(
+                  value: "Medium",
+                  child: Text("Medium"),
+                ),
+                DropdownMenuItem(
+                  value: "Low",
+                  child: Text("Low"),
+                ),
+              ],
+                onChanged: (value){
+                setState((){
+                  selectedPriority = value;
+                });
+              }
+            ),
 
 
           ],
