@@ -12,7 +12,9 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   DateTime? selectedDate;
-  TimeOfDay? selectedTime;
+  String? selectedHour;
+  String? selectedMinute;
+  String? selectedPeriod;
   Future<void> selectDate() async{
     DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -101,7 +103,102 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                 ),
               ),
               onTap: selectDate,
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              "Due Time",
+              style: TextStyle(
+                  fontSize: 16,
+              fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    value: selectedHour,
+                    decoration: InputDecoration(
+                      hintText: "Hour",
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                      items:List.generate(12, (index){
+                        String hour = (index+1).toString().padLeft(2,"0");
+                        return DropdownMenuItem(
+                          value: hour,
+                          child: Text(hour),
+                        );
+                      }),
+                      onChanged: (value){
+                        setState((){
+                          selectedHour = value;
+                      });
+                    },
+                    ),
+                  ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    value: selectedMinute,
+                    decoration: InputDecoration(
+                      hintText: "minute",
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    items:List.generate(60, (index){
+                      String minute = (index+1).toString().padLeft(2,"0");
+                      return DropdownMenuItem(
+                        value: minute,
+                        child: Text(minute),
+                      );
+                    }),
+                    onChanged: (value){
+                      setState((){
+                        selectedMinute = value;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    value: selectedMinute,
+                    decoration: InputDecoration(
+                      hintText: "AM/PM",
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    items:["AM","PM"].map((period){
+                      return DropdownMenuItem(
+                        value: period,
+                        child: Text(period),
+                      );
+                    }).toList(),
+                    onChanged: (value){
+                      setState((){
+                        selectedPeriod = value;
+                      });
+                    },
+                  ),
+                ),
+
+              ]
             )
+
+
           ],
 
         ),
