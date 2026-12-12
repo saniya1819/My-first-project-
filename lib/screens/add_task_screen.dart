@@ -11,6 +11,21 @@ class AddTaskScreen extends StatefulWidget{
 class _AddTaskScreenState extends State<AddTaskScreen>{
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
+  DateTime? selectedDate;
+  TimeOfDay? selectedTime;
+  Future<void> selectDate() async{
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2030),
+    );
+    if(pickedDate!=null){
+      setState((){
+        selectedDate = pickedDate;
+      });
+    }
+  }
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -64,7 +79,31 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                 ),
               ),
             ),
+            const SizedBox(height: 20),
+            const Text(
+              "Due Date",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              readOnly: true,
+              decoration: InputDecoration(
+                hintText: selectedDate==null? "Select Due Date"
+                    :"${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}",
+                suffixIcon: const Icon(Icons.calendar_month),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onTap: selectDate,
+            )
           ],
+
         ),
       ),
     );
