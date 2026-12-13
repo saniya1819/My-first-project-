@@ -173,7 +173,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                     },
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 6),
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -216,7 +216,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
               value: selectedPriority,
               hint: const Text("Select Priority"),
               decoration: InputDecoration(
-                filled: false,
+                filled: true,
                 fillColor: Colors.pink,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -241,6 +241,33 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
                   selectedPriority = value;
                 });
               }
+            ),
+            const SizedBox(height: 30),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed:(){
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Saved"),
+                    ),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange.shade200,
+                  foregroundColor: Colors.brown,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: const Text(
+                  "Save Task",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             ),
 
 
