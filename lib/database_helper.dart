@@ -1,5 +1,5 @@
-import "package: sqflite/sqflite.dart";
-import "package: path/path.dart";
+import "package:sqflite/sqflite.dart";
+import "package:path/path.dart";
 
 class DatabaseHelper {
   static Database? _database;
@@ -8,7 +8,7 @@ class DatabaseHelper {
       return _database!;
     }
     _database = await openDatabase(
-      join(await getDatabasePath(), "task_manager.db"),
+      join(await getDatabasesPath(), "task_manager.db"),
       version: 1,
       onCreate: (db, version) async {
         await db.execute('''
@@ -37,7 +37,7 @@ class DatabaseHelper {
   Future<List<Map<String, dynamic>>> getTaskByDate(String date) async {
     final db = await database;
 
-    return await db.insert(
+    return await db.query(
       "tasks",
       where: "due_date=?",
       whereArgs: [date],
