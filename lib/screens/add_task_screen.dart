@@ -19,7 +19,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
   String? selectedMinute;
   String? selectedPeriod;
 
-  String? selectedPriority;
+  String? selectedCategory;
   Future<void> selectDate() async{
     DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -204,7 +204,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
             ),
             const SizedBox(height: 20),
             const Text(
-              "Priority",
+              "Category",
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -214,7 +214,7 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
             DropdownButtonFormField<String>(
               isExpanded: true,
               value: selectedPriority,
-              hint: const Text("Select Priority"),
+              hint: const Text("Select Category"),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.pink,
@@ -224,21 +224,25 @@ class _AddTaskScreenState extends State<AddTaskScreen>{
               ),
               items: const[
                 DropdownMenuItem(
-                  value: "High",
-                  child: Text("High"),
+                  value: "College",
+                  child: Text("College"),
                 ),
                 DropdownMenuItem(
-                  value: "Medium",
-                  child: Text("Medium"),
+                  value: "Personal",
+                  child: Text("Personal"),
                 ),
                 DropdownMenuItem(
-                  value: "Low",
-                  child: Text("Low"),
+                  value: "Work",
+                  child: Text("Work"),
                 ),
+                DropdownMenuItem(
+                    value: "Other",
+                    child: Text("Other")
+                )
               ],
                 onChanged: (value){
                 setState((){
-                  selectedPriority = value;
+                  selectedCategory = value;
                 });
               }
             ),
